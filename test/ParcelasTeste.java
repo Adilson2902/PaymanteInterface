@@ -22,6 +22,11 @@ public class ParcelasTeste {
                 .toLocalDate().equals(LocalDate.of(2024, 2, 29));
         assert c.getInstallment().get(1).getDueDate().toInstant().atZone(zona)
                 .toLocalDate().equals(LocalDate.of(2024, 3, 31));
+        java.util.List<entities.model.Installment> previa = processo.simular(c, 6);
+        assert previa.size() == 6;
+        previa.get(0).setSaldo(0.0);
+        previa.clear();
+        assert c.getInstallment().size() == 3 && c.getInstallment().get(0).getSaldo() == 206.04;
         c.setValue(100.0);
         new ProcessContract(new ContractPayment() {
             public double payment(double n) { return 0; }

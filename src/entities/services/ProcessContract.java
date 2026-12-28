@@ -24,6 +24,11 @@ public class ProcessContract {
     }
 
     public void contrato(Contract contract, int months) {
+        List<Installment> result = simular(contract, months);
+        contract.setInstallment(result);
+    }
+
+    public List<Installment> simular(Contract contract, int months) {
         if (contract == null || contract.getData() == null || contract.getValue() == null) {
             throw new IllegalArgumentException("Informe data e valor.");
         }
@@ -48,7 +53,6 @@ public class ProcessContract {
             Date due = Date.from(start.plusMonths(i).atStartOfDay(zone).toInstant());
             result.add(new Installment(due, amount));
         }
-        // A substituição só ocorre se todas as parcelas forem válidas.
-        contract.setInstallment(result);
+        return result;
     }
 }

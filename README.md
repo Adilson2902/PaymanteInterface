@@ -4,6 +4,12 @@
 
 O exemplo transforma o valor de um contrato em uma sequência de parcelas. A implementação local de Paypal serve para estudar a troca de regras de cobrança por meio de uma interface.
 
+## Simulação de parcelas sem substituir o contrato
+
+O método `simular` gera um calendário independente para cada prazo. O terminal exibe o total e o acréscimo sobre o principal usando soma decimal.
+
+Use `javac -encoding UTF-8 -d out -sourcepath src test/ParcelasTeste.java && java -ea -cp out ParcelasTeste` para executar a suíte local.
+
 ## Por onde começar
 
 - [src/progam/Programa.java](./src/progam/Programa.java)
